@@ -1344,10 +1344,21 @@ Panel {
                   hoverEnabled: true
                   onEntered: {
                     root.cursorIdx = index
-                    gridView.positionViewAtIndex(index, GridView.Contain)
+                    // Cells slide under a still pointer while a wheel notch
+                    // eases: only follow the pointer once the grid is at rest.
+                    if (!gridWheel.settling)
+                      gridView.positionViewAtIndex(index, GridView.Contain)
                   }
                   onClicked: root.openDetailAt(index)
                 }
+              }
+
+              // Two grid rows a wheel notch; Qt's default 72 px is under half a
+              // row, and one row still felt slow with thumbnails this large.
+              WheelScroll {
+                id: gridWheel
+                view: gridView
+                step: gridView.cellHeight * 2
               }
             }
           }

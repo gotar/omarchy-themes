@@ -6,7 +6,7 @@
   "scripts": {
     "test": "node --test tests/Model.test.js",
     "test:py": "python3 -m unittest discover -s tests/python -v",
-    "test:qml": "qmllint -I /usr/share/omarchy/shell -I /usr/lib/qt6/qml Panel.qml BarWidget.qml && omarchy plugin validate ./",
+    "test:qml": "qmllint -I /usr/share/omarchy/shell -I /usr/lib/qt6/qml Panel.qml BarWidget.qml WheelScroll.qml && /usr/lib/qt6/bin/qmltestrunner -input tests/qml && omarchy plugin validate ./",
     "test:all": "npm test && npm run test:py && npm run test:qml"
   },
   "keywords": ["omarchy", "quickshell", "themes", "wallpaper"],

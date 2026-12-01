@@ -1353,11 +1353,12 @@ Panel {
                 }
               }
 
-              // One grid row a wheel notch; Qt's default 72 px is under half a row.
+              // Two grid rows a wheel notch; Qt's default 72 px is under half a
+              // row, and one row still felt slow with thumbnails this large.
               WheelScroll {
                 id: gridWheel
                 view: gridView
-                step: gridView.cellHeight
+                step: gridView.cellHeight * 2
               }
             }
           }
